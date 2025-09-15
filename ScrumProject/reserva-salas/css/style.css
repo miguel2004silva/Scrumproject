@@ -1,0 +1,301 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap');
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: #f5f8fa; /* fundo geral claro */
+  color: #1e293b;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.container {
+  max-width: 960px;
+  margin: 3rem auto;
+  padding: 0 1.25rem;
+}
+
+header {
+  margin-bottom: 2.5rem;
+  text-align: center;
+}
+
+h1 {
+  font-weight: 800;
+  font-size: 3rem;
+  color: #161616;
+  margin-bottom: 1rem;
+  letter-spacing: 1.2px;
+  text-shadow: 0 0 4px rgba(37, 99, 235, 0.5);
+}
+
+#filtroCapacidade {
+  max-width: 320px;
+  padding: 0.6rem 1.2rem;
+  border-radius: 12px;
+  border: 2px solid #94a3b8;
+  background-color: #ffffff;
+  color: #334155;
+  font-size: 1.1rem;
+  font-weight: 500;
+  box-shadow: inset 1px 1px 6px #cbd5e1;
+  transition: all 0.3s ease;
+  outline-offset: 2px;
+}
+
+#filtroCapacidade::placeholder {
+  color: #64748b;
+}
+
+#filtroCapacidade:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 8px #2563ebaa, inset 1px 1px 6px #cbd5e1;
+  background-color: #ffffff;
+  color: #1e293b;
+}
+
+#lista-salas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.8rem;
+}
+
+/* Shadowbox e fundo branco dos cards */
+.sala {
+  background: #e4e4e4; /* fundo branco puro */
+  border-radius: 16px;
+  padding: 2rem 2.5rem;
+  box-shadow:
+    0 4px 15px rgba(0, 0, 0, 0.08);
+  color: #334155;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 200px;
+  transition: transform 0.4s cubic-bezier(0.4,0,0.2,1), box-shadow 0.25s ease;
+  cursor: default;
+  user-select: none;
+  border: 3px solid transparent; /* base para bordas dinâmicas */
+  box-shadow: rgba(1, 126, 28, 0.4) -5px 5px, rgba(1, 126, 28,  0.3) -10px 10px, rgba(1, 126, 28,  0.2) -15px 15px, rgba(1, 126, 28,  0.1) -20px 20px, rgba(1, 126, 28,  0.05) -25px 25px;
+}
+
+.sala:hover {
+ transform: scale(1.06);
+}
+
+/* Indicativo verde para sala livre */
+.sala.livre {
+  border-color: #22c55e; /* verde vivo */
+  box-shadow:
+    0 4px 20px rgba(34, 197, 94, 0.3);
+}
+
+/* Indicativo vermelho para sala ocupada */
+.sala.ocupada {
+  border-color: #ef4444; /* vermelho vivo */
+  box-shadow:
+    0 4px 20px rgba(239, 68, 68, 0.3);
+}
+
+/* Indicador colorido (círculo) antes do nome da sala */
+.sala h5 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  margin-bottom: 0.8rem;
+  color: #000000;
+  text-shadow: 0 0 4px #2563eb88;
+  user-select: text;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.sala h5::before {
+  content: "";
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background-color: transparent; /* padrão sem cor */
+}
+
+/* Círculo verde para salas livres */
+.sala.livre h5::before {
+  background-color: #22c55e; /* verde */
+  box-shadow: 0 0 6px #22c55e99;
+}
+
+/* Círculo vermelho para salas ocupadas */
+.sala.ocupada h5::before {
+  background-color: #ef4444; /* vermelho */
+  box-shadow: 0 0 6px #ef444499;
+}
+
+.sala p {
+  font-size: 1rem;
+  margin: 0.4rem 0;
+  color: #64748b;
+  user-select: text;
+}
+
+.sala p strong {
+  color: #000000;
+}
+
+button.btn {
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 1rem;
+  padding: 0.45rem 1.6rem;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease, transform 0.15s ease;
+  user-select: none;
+}
+
+.btn-outline-success {
+  color: #000000;
+  border: 2px solid #00772e;
+  background-color: transparent;
+  box-shadow: 0 0 6px  #494949cc;
+}
+
+.btn-outline-success:hover {
+  background-color: #006b05;
+  color: #ffffff;
+  box-shadow: 0 4px 12px #494949cc;
+  transform: scale(1.06);
+}
+
+.btn-outline-danger {
+  color: #ef4444;
+  border: 2px solid #ef4444;
+  background-color: transparent;
+  box-shadow: 0 0 6px #ef444450;
+}
+
+.btn-outline-danger:hover {
+  background-color: #ef4444;
+  color: #ffffff;
+  box-shadow: 0 4px 12px #ef4444cc;
+  transform: scale(1.06);
+}
+
+#form-reserva {
+  max-width: 480px;
+  margin: 0 auto 3rem auto;
+}
+
+#form-reserva .card {
+  background-color: #fff; /* fundo branco para formularios */
+  border-radius: 16px;
+  box-shadow:
+    0 4px 20px rgba(0,0,0,0.08);
+  color: #334155;
+  padding: 2rem 2.5rem;
+}
+
+#form-reserva .card-title {
+  color: #2563eb;
+  font-weight: 700;
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  text-align: center;
+  text-shadow: 0 0 6px #2563eb88;
+}
+
+#form-reserva label {
+  color: #2563eb;
+  font-weight: 600;
+}
+
+#form-reserva input[type="date"],
+#form-reserva input[type="time"],
+#form-reserva input[type="text"] {
+  background-color: #f9fafb;
+  border: 2px solid #94a3b8;
+  border-radius: 10px;
+  color: #334155;
+  font-size: 1rem;
+  padding: 0.5rem 1rem;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  width: 100%;
+  box-sizing: border-box;
+  margin-bottom: 1rem;
+}
+
+#form-reserva input[type="date"]:focus,
+#form-reserva input[type="time"]:focus,
+#form-reserva input[type="text"]:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 10px #2563eba0;
+  background-color: #ffffff;
+  color: #1e293b;
+}
+
+#form-reserva button {
+  min-width: 110px;
+  margin-top: 1rem;
+}
+
+#form-reserva button.btn-success {
+  background-color: #2563eb;
+  border: none;
+  color: #ffffff;
+  box-shadow: 0 4px 12px #2563ebcc;
+}
+
+#form-reserva button.btn-success:hover {
+  background-color: #1d4ed8;
+  box-shadow: 0 6px 18px #1d4ed8cc;
+}
+
+#form-reserva button.btn-secondary {
+  background-color: #94a3b8;
+  border: none;
+  color: #334155;
+  box-shadow: 0 2px 8px #cbd5e1;
+}
+
+#form-reserva button.btn-secondary:hover {
+  background-color: #64748b;
+  color: #f9fafb;
+  box-shadow: 0 4px 12px #64748bcc;
+}
+
+.hidden {
+  display: none !important;
+}
+
+#confirmacao {
+  max-width: 600px;
+  margin: 0 auto 3rem auto;
+}
+
+#confirmacao .alert {
+  background: #e0e7ff;
+  border: 1.5px solid #2563eb;
+  border-radius: 16px;
+  color: #1e293b;
+  box-shadow: 0 0 10px #2563eba0;
+  padding: 1rem 2rem;
+}
+
+#confirmacao h4 {
+  color: #2563eb;
+  font-weight: 700;
+  text-shadow: 0 0 8px #2563eba0;
+}
+
+@media (max-width: 500px) {
+  #form-reserva {
+    width: 90%;
+    padding: 0 0.5rem;
+  }
+  .sala {
+    padding: 1.25rem 1.5rem;
+  }
+  h1 {
+    font-size: 2.25rem;
+  }
+}
